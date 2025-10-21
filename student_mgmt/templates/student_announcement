@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Announcements</title>
+  <style>
+    body { background:#f5e5cc; font-family:Arial,sans-serif; text-align:center; }
+    .announcement {
+      background:white; width:60%; margin:20px auto; padding:15px;
+      border-radius:10px; box-shadow:0 0 8px #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h2>📢 Announcements</h2>
+  {% for a in announcements %}
+  <div class="announcement">
+    <h3>{{ a[0] }}</h3>
+    <p>{{ a[1] }}</p>
+    <small>Posted on: {{ a[2] }}</small>
+  </div>
+  {% else %}
+  <p>No announcements yet.</p>
+  {% endfor %}
+  <br><a href="{{ url_for('student_home') }}">← Back to Dashboard</a>
+</body>
+</html>

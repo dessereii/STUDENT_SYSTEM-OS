@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Super Admin Login</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            background: #0f1c2e; /* dark navy background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            color: #e0e6f0;
+            height: 100vh;
+        }
+        .login-container {
+            background: #18273a; /* slightly lighter card */
+            padding: 40px 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+        h2 {
+            color: #e8f0ff;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 12px;
+            color: #cdd5e0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        input[type="email"],
+        input[type="password"] {
+            width: 90%;
+            padding: 12px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2b3b52;
+            color: #e8f0ff;
+            font-size: 15px;
+        }
+        input::placeholder {
+            color: #cdd5e0;
+        }
+        button {
+            width: 95%;
+            padding: 12px;
+            background: #3c5a8a; /* steel blue button */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background: #5478b8;
+        }
+        .error {
+            color: #ff6b6b;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Super Admin Login</h2>
+        <form method="POST">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit"><strong>Login</strong></button>
+        </form>
+        <p class="error">{{ get_flashed_messages()[0] if get_flashed_messages() else '' }}</p>
+    </div>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Flash Messages -->
+    <script>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              Swal.fire({
+                title: "Notification",
+                text: "{{ message }}",
+                icon: "{{ 'success' if 'success' in message.lower() else 'error' }}",
+                confirmButtonColor: "#3c5a8a"
+              });
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Submissions</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8f0ff, #f8fbff);
+            color: #1a1a1a;
+            font-family: 'Poppins', sans-serif;
+            padding-top: 40px;
+            text-align: center;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            margin: auto;
+            width: 85%;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 500px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #003c8f;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #c3d4f9;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #002f6c;
+            color: #ffffff;
+        }
+
+        td {
+            background-color: #f5f9ff;
+        }
+
+        td[contenteditable="true"]:focus {
+            outline: 2px solid #5a9dfd;
+            background-color: #e6f0ff;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 5px 10px 10px 0;
+            padding: 10px 20px;
+            background-color: #002f6c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0044a3;
+        }
+
+        .back-home {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .back-home a {
+            padding: 10px 15px;
+            background-color: #002f6c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-home a:hover {
+            background-color: #0044a3;
+        }
+
+        .no-submissions {
+            font-style: italic;
+            color: #555;
+        }
+
+        .export-buttons {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+    <h2>Exam Submissions</h2>
+    <div class="container">
+        {% if records %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Student Number</th>
+                        <th>Exam</th>
+                        <th>Answers</th>
+                        <th>Partial Score</th>
+                        <th>Total Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record['student_name'] }}</td>
+                        <td>{{ record['student_number'] }}</td>
+                        <td>{{ record['exam_id'] }}</td>
+                        <td>{{ record['answers'] }}</td>
+                        <td>{{ record['partial_score'] if 'partial_score' in record else '' }}</td>
+                        <td>{{ record['total_score'] if 'total_score' in record else record['score'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-submissions">No exam submissions yet.</p>
+        {% endif %}
+
+        <div class="export-buttons">
+            <a class="btn" href="{{ url_for('admin_export_exam_results_csv') }}">Export CSV</a>
+            <a class="btn" href="{{ url_for('admin_export_exam_results_pdf') }}">Export PDF</a>
+        </div>
+    </div>
+
+    <div class="back-home">
+        <a href="{{ url_for('admin_home') }}">Back to Admin Home</a>
+    </div>
+</body>
+</html>

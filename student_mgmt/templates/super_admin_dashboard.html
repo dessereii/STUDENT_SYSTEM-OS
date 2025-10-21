@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Super Admin Dashboard</title>
+    <style>
+        body {
+            background-color: #f4f7fb; /* light gray-blue background */
+            font-family: 'Poppins', sans-serif;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        .dashboard-container {
+            width: 85%;
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px 40px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+    margin-top: 10px;
+    color: #003366; /* Fallback solid color */
+    background: linear-gradient(to right, #003366, #4a90e2);
+    background-clip: text;
+    -webkit-background-clip: text; /* Optional */
+    -webkit-text-fill-color: transparent; /* Optional */
+}
+
+
+        h3 {
+            text-align: center;
+            color: #3f74c0;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, #3f74c0, #1a3c8b);
+            color: #fff;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e6ef;
+            font-size: 14px;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f0f5ff;
+            transition: background-color 0.2s ease;
+        }
+
+        a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a.approve {
+            color: #2b7a2b;
+            transition: 0.2s;
+        }
+
+        a.approve:hover {
+            color: #1f5c1f;
+        }
+
+        a.reject {
+            color: #c0392b;
+            transition: 0.2s;
+        }
+
+        a.reject:hover {
+            color: #992d22;
+        }
+
+        em {
+            color: #3f74c0;
+            font-weight: 600;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #3f74c0, #1a3c8b);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .logout:hover {
+            background: linear-gradient(135deg, #1a3c8b, #3f74c0);
+        }
+
+        .bottom {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <h2>Super Admin Dashboard</h2>
+        <h3>Pending / Approved Admins</h3>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for admin in admins %}
+            <tr>
+                <td>{{ admin[1] }}</td>
+                <td>{{ admin[2] }}</td>
+                <td>{{ admin[3] }}</td>
+                <td>
+                    {% if admin[3] == 'pending' %}
+                        <a href="{{ url_for('approve_admin', admin_id=admin[0]) }}" class="approve">✅ Approve</a> |
+                        <a href="{{ url_for('reject_admin', admin_id=admin[0]) }}" class="reject">❌ Reject</a>
+                    {% else %}
+                        <em>Approved</em>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="bottom">
+            <a href="/logout" class="logout">Logout</a>
+        </div>
+    </div>
+
+</body>
+</html>

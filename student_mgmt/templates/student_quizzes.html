@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Quizzes</title>
+    <meta charset="utf-8" />
+    <style>
+        /* --- Base Layout --- */
+        body {
+            background-color: white; /* White background */
+            color: #333;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            background: linear-gradient(135deg, #3f74c0, #1a3c8b); /* Blue gradient */
+            padding: 20px;
+            border-radius: 10px;
+            margin: auto;
+            height: 535px;
+            width: 90%;
+            box-shadow: 0px 0px 15px rgba(63, 116, 192, 0.4);
+            position: relative;
+        }
+
+        /* --- Header --- */
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #1a3c8b;
+        }
+
+        /* --- Quiz List --- */
+        .quiz-list {
+            margin: 20px 0;
+        }
+
+        .quiz-item {
+            background-color: #ffffff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #c8d8ef;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .quiz-info {
+            flex-grow: 1;
+        }
+
+        .quiz-info h3 {
+            margin: 0 0 6px 0;
+            color: #1a3c8b;
+        }
+
+        .quiz-info p {
+            margin: 0;
+            color: #3f74c0;
+        }
+
+        /* --- Buttons --- */
+        .take-btn {
+            padding: 8px 16px;
+            background: white;
+            color: #1a3c8b;
+            border: 2px solid #1a3c8b;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .take-btn:hover {
+            background: #1a3c8b;
+            color: white;
+        }
+
+        /* --- No Quizzes Message --- */
+        .no-quizzes {
+            text-align: center;
+            margin: 40px 0;
+            font-style: italic;
+            color: #f0f4ff;
+        }
+
+        /* --- Back Home Button --- */
+        .back-home {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .back-home a {
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #3f74c0, #1a3c8b);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .back-home a:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Available Quizzes</h2>
+
+    <div class="container">        
+        <div class="quiz-list">
+            {% if quizzes %}
+                {% for quiz in quizzes %}
+                <div class="quiz-item">
+                    <div class="quiz-info">
+                        <h3>{{ quiz[1] }}</h3>
+                        <p>Duration: {{ quiz[2] }} minutes</p>
+                    </div>
+                    <a href="/student/take_quiz/{{ quiz[0] }}" class="take-btn">Take Quiz</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-quizzes">
+                    <p>No quizzes available to take at this time.</p>
+                </div>
+            {% endif %}
+        </div>  
+    </div>
+
+    <div class="back-home">
+        <a href="{{ url_for('student_home') }}">Back to Student Home</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Results</title>
+    <style>
+        :root {
+            --g1: #3f74c0;
+            --g2: #1a3c8b;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: #1a1a1a;
+            padding: 30px;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: auto;
+            height: 535px;
+            width: 90%;
+            box-shadow: 0px 0px 15px rgba(26, 60, 139, 0.15);
+            position: relative;
+        }
+
+        h2 {
+            color: var(--g2);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        a {
+            color: var(--g1);
+            text-decoration: none;
+            margin: 0 10px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 5px 10px 10px 0;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(26, 60, 139, 0.2);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(26, 60, 139, 0.25);
+        }
+
+        .export-buttons {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .record-block {
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            text-align: left;
+            color: white;
+            box-shadow: 0 2px 6px rgba(26, 60, 139, 0.2);
+        }
+
+        .record-block strong {
+            font-size: 16px;
+            display: block;
+        }
+
+        .record-block em {
+            color: rgba(255, 255, 255, 0.85);
+            font-style: normal;
+        }
+
+        p {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .back-home {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .back-home a {
+            padding: 10px 15px;
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(26, 60, 139, 0.2);
+        }
+
+        .back-home a:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <h2>Your Quiz Results</h2>
+    <div class="container">
+        {% for row in records %}
+            <div class="record-block">
+                <strong>{{ row[1] }}</strong><br>
+                <em>Score:</em> {{ row[2] }}
+            </div>
+        {% else %}
+            <p>No quiz records yet.</p>
+        {% endfor %}
+
+        <div class="export-buttons">
+            <a href="{{ url_for('export_quiz_results_csv') }}" class="btn">Export as CSV</a>
+            <a href="{{ url_for('export_quiz_results_pdf') }}" class="btn">Export as PDF</a>
+        </div>
+
+        <div class="history-link">
+            <a href="{{ url_for('student_quiz_history') }}" class="btn">View Quiz History</a>
+        </div>
+
+        <div class="back-home">
+            <a href="{{ url_for('student_home') }}">Back to Student Home</a>
+        </div>
+    </div>
+</body>
+</html>

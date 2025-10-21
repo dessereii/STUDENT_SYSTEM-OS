@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Role</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background-image: url("{{ url_for('static', filename='bg/selectrole.png') }}");
+            background-size: cover;
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-attachment: fixed;
+            background-color: #1e2a35;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: rgba(25, 40, 55, 0.8);
+            padding: 60px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            margin-bottom: 35px;
+            color: #dce6f2;
+            letter-spacing: 1px;
+        }
+
+        .role-button {
+            display: block;
+            width: 200px;
+            background-color: #4a6073; /* blue-gray base */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 12px auto;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .role-button:hover {
+            background-color: #5b7a96; /* lighter blue-gray */
+            transform: scale(1.05);
+        }
+
+        .super-admin-button {
+            background-color: #2b3b4b; /* darker blue-gray for distinction */
+        }
+
+        .super-admin-button:hover {
+            background-color: #3c5166;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select Your Role</h1>
+        <a class="role-button" href="{{ url_for('login', role='admin') }}">Admin</a>
+        <a class="role-button" href="{{ url_for('login', role='student') }}">Student</a>
+        <a class="role-button super-admin-button" href="{{ url_for('super_admin_login') }}">Super Admin</a>
+    </div>
+</body>
+</html>

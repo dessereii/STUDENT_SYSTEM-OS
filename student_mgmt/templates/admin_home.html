@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f4fa;
+            color: #002b50;
+        }
+
+        /* --- Thinner Header --- */
+        header {
+            background: linear-gradient(to right, #003366, #4a90e2);
+            color: white;
+            padding: 8px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .logo-bar img {
+            height: 40px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 6px;
+        }
+
+        .top-links a {
+            background-color: #5a7fa8;
+            color: white;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .top-links a:hover {
+            background-color: #6ca8f0;
+        }
+
+        /* --- Welcome Banner --- */
+        .welcome-banner {
+            background-color: #eaf1fb;
+            margin: 25px auto 0;
+            width: 75%;
+            border-radius: 10px;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .welcome-banner h2 {
+            color: #002b50;
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .welcome-banner .info {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        /* --- Post Announcement Box --- */
+        .announcement-box {
+            background-color: #ffffff;
+            width: 60%;
+            margin: 25px auto;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .announcement-box h3 {
+            color: #003a70;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .announcement-box input,
+        .announcement-box textarea {
+            width: 95%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            padding: 8px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        .announcement-box button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .announcement-box button:hover {
+            background-color: #6ca8f0;
+        }
+
+        /* --- Announcement List --- */
+        .announcement-list {
+            background-color: #ffffff;
+            width: 60%;
+            margin: 25px auto;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .announcement-list h3 {
+            text-align: center;
+            color: #003a70;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .announcement-item {
+            background-color: #f3f6fb;
+            border-left: 5px solid #4a90e2;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .announcement-item b {
+            color: #002b50;
+            font-size: 15px;
+        }
+
+        .announcement-item p {
+            color: #333;
+            margin: 4px 0;
+            font-size: 13px;
+        }
+
+        .announcement-item small {
+            color: #555;
+            font-size: 12px;
+        }
+
+        .view-all {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .view-all a {
+            display: inline-block;
+            background-color: #4a90e2;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .view-all a:hover {
+            background-color: #6ca8f0;
+        }
+
+        /* --- Logout Button --- */
+        .logout {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 10px 20px;
+            background-color: #003a70;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .logout:hover {
+            background-color: #00509e;
+        }
+
+        /* --- Footer --- */
+        .footer-credit {
+            text-align: center;
+            padding: 8px;
+            background-color: #dbe6f7;
+            color: #003a70;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-bar">
+            <img src="{{ url_for('static', filename='coeng/logo.png') }}" alt="CoEng Logo">
+            <img src="{{ url_for('static', filename='urs/urs logo.png') }}" alt="URS Logo">
+        </div>
+
+        <div class="top-links">
+            <a href="{{ url_for('admin_attendance') }}">Manage Attendance</a>
+            <a href="{{ url_for('admin_manage_quizzes') }}">Manage Quizzes</a>
+            <a href="{{ url_for('admin_manage_exams') }}">Manage Exams</a>
+            <a href="{{ url_for('admin_quiz_submissions') }}">Quiz Responses</a>
+            <a href="{{ url_for('admin_exam_submissions') }}">Exam Responses</a>
+            
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      <div id="flash-message" style="
+          background-color: #ffffff;
+          color: #002b50;
+          border-radius: 10px;
+          box-shadow: 0 0 10px rgba(0,0,0,0.2);
+          padding: 12px;
+          width: 40%;
+          margin: 20px auto;
+          text-align: center;
+          font-weight: 600;">
+          {{ messages[0] }}
+      </div>
+      <script>
+        setTimeout(() => {
+          const flash = document.getElementById('flash-message');
+          if (flash) flash.style.display = 'none';
+        }, 2500);
+      </script>
+      {% endif %}
+    {% endwith %}
+
+    <div class="welcome-banner">
+        <h2>Welcome, {{ name }}</h2>
+        <div class="info">
+            <p><strong>Email:</strong> {{ email }}</p>
+        </div>
+    </div>
+
+    <!-- Post Announcement Section -->
+    <div class="announcement-box">
+        <h3>Post an Announcement</h3>
+        <form method="POST" action="{{ url_for('post_announcement') }}">
+            <input type="text" name="title" placeholder="Enter title..." required>
+            <textarea name="content" placeholder="Write your announcement here..." rows="4" required></textarea>
+            <br>
+            <button type="submit">Post Announcement</button>
+        </form>
+    </div>
+
+    <!-- Recent Announcements -->
+    <div class="announcement-list">
+        <h3>Recent Announcements</h3>
+        {% if announcements %}
+            {% for ann in announcements %}
+                <div class="announcement-item">
+                    <b>{{ ann[1] }}</b>
+                    <p>{{ ann[2][:100] }}{% if ann[2]|length > 100 %}...{% endif %}</p>
+                    <small>Posted on: {{ ann[3] }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center;">No announcements posted yet.</p>
+        {% endif %}
+
+        <div class="view-all">
+            <a href="{{ url_for('view_all_announcements') }}">📄 View All Announcements</a>
+        </div>
+    </div>
+
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+
+    <div class="footer-credit">
+        © Ma. Desserei Emaas, Julie Mae Turno, Alexa Kate Mamato, Leo Alfonze Gonzales
+    </div>
+
+</body>
+</html>

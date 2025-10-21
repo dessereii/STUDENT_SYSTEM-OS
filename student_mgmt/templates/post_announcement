@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Post Announcement</title>
+  <style>
+    body {
+      background-color: #f5e5cc;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .form-container {
+      background-color: #956858;
+      color: white;
+      width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #000;
+    }
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: #4f2520;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #763b35;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Post Announcement</h2>
+    <!-- Added action attribute to make Flask recognize the route -->
+    <form method="POST" action="{{ url_for('post_announcement') }}">
+      <input type="text" name="title" placeholder="Title" required><br>
+      <textarea name="content" placeholder="Announcement content..." rows="5" required></textarea><br>
+      <button type="submit">Post</button>
+    </form>
+    <br>
+    <a href="{{ url_for('admin_home') }}" style="color:white;">← Back to Dashboard</a>
+  </div>
+</body>
+</html>

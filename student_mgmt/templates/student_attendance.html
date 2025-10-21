@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8faff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h2 {
+            color: #163172;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            width: 90%;
+            margin: 30px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        form {
+            margin-bottom: 30px;
+        }
+
+        input[type="text"], select, button {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #1a3c8b, #3f74c0);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #3f74c0, #1a3c8b);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: linear-gradient(90deg, #1a3c8b, #3f74c0);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f4f7fc;
+        }
+
+        tr:hover {
+            background-color: #e8eefb;
+        }
+
+        .export-btns {
+            margin-top: 25px;
+        }
+
+        .export-btns a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            color: white;
+            background: linear-gradient(90deg, #1a3c8b, #3f74c0);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .export-btns a:hover {
+            background: linear-gradient(90deg, #3f74c0, #1a3c8b);
+        }
+
+        .back-home {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .back-home a {
+            padding: 10px 15px;
+            background: linear-gradient(90deg, #1a3c8b, #3f74c0);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-home a:hover {
+            background: linear-gradient(90deg, #3f74c0, #1a3c8b);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Attendance for {{ student_number }}</h2>
+
+    <div class="container">
+        <form method="POST">
+            <label for="section">Section:</label>
+            <input type="text" name="section" placeholder="Enter Section" required>
+            
+            <label for="status">Mark Attendance:</label>
+            <select name="status" id="status" required>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+            <button type="submit">Submit</button>
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul style="color: green; list-style-type: none;">
+              {% for msg in messages %}
+                <li>{{ msg }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <table>
+            <tr>
+                <th>Student Number</th>
+                <th>Name</th>
+                <th>Section</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+            </tr>
+            {% for student_number, name, section, status, timestamp in records %}
+            <tr>
+                <td>{{ student_number }}</td>
+                <td>{{ name }}</td>
+                <td>{{ section }}</td>
+                <td>{{ status }}</td>
+                <td>{{ timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="export-btns">
+            <a href="{{ url_for('export_student_attendance', filetype='csv') }}">Export CSV</a>
+            <a href="{{ url_for('export_student_attendance', filetype='pdf') }}">Export PDF</a>
+        </div>
+    </div>
+
+    <div class="back-home">
+        <a href="{{ url_for('student_home') }}">Back to Student Home</a>
+    </div>
+
+</body>
+</html>

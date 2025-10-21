@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Take Exam</title>
+    <style>
+        :root {
+            --primary1: #3f74c0;
+            --primary2: #1a3c8b;
+            --light-bg: #e9f0fb;
+            --white: #ffffff;
+            --text-dark: #0a1a3f;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary1), var(--primary2));
+            color: var(--text-dark);
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--white);
+            padding: 30px;
+            margin: auto;
+            width: 80%;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .timer {
+  display: inline-block;
+  background: linear-gradient(135deg, #3f74c0, #1a3c8b);
+  color: #3f74c0; /* fallback if clipping isn't supported */
+}
+
+@supports (-webkit-text-fill-color: transparent) {
+  .timer {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+
+        .question {
+            background-color: var(--light-bg);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary2);
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary2);
+        }
+
+        .options {
+            margin-left: 20px;
+        }
+
+        .option {
+            margin: 10px 0;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--primary1);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--primary1);
+            background-color: #f9f9f9;
+            height: 80px;
+            margin-top: 8px;
+            color: #000;
+        }
+
+        button[type="submit"] {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--primary1), var(--primary2));
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            opacity: 0.85;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            max-width: 400px;
+            margin-left: 20px;
+            margin-right: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary2);
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--primary1);
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #000;
+            font-size: 16px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary2);
+            box-shadow: 0 0 6px rgba(63, 116, 192, 0.4);
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>{{ title }}</h2>
+        <div id="timer" class="timer">Time Remaining: {{ duration }}:00</div>
+
+        <form id="exam-form" method="POST">
+            {% for i in range(questions|length) %}
+            <div class="question">
+                <div class="question-text">Question {{ i+1 }}: {{ questions[i].text }}</div>
+                
+                {% if questions[i].type == 'mcq' %}
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q{{ i }}_a" name="q{{ i }}" value="a" required>
+                        <label for="q{{ i }}_a">{{ questions[i].choices.a }}</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q{{ i }}_b" name="q{{ i }}" value="b">
+                        <label for="q{{ i }}_b">{{ questions[i].choices.b }}</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q{{ i }}_c" name="q{{ i }}" value="c">
+                        <label for="q{{ i }}_c">{{ questions[i].choices.c }}</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q{{ i }}_d" name="q{{ i }}" value="d">
+                        <label for="q{{ i }}_d">{{ questions[i].choices.d }}</label>
+                    </div>
+                </div>
+                {% elif questions[i].type == 'written' %}
+                <div class="options">
+                    <textarea name="q{{ i }}" required placeholder="Type your answer here..."></textarea>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <button type="submit">Submit Exam</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Announcement</title>
+    <style>
+        body {
+            background-color: #f8e7dc;
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #8b5a2b;
+        }
+        form {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 50%;
+            margin: 0 auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #8b5a2b;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back a {
+            text-decoration: none;
+            background: #8b5a2b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Edit Announcement</h2>
+
+    <form method="POST">
+        <label>Title:</label>
+        <input type="text" name="title" value="{{ announcement[0] }}" required>
+
+        <label>Content:</label>
+        <textarea name="content" rows="5" required>{{ announcement[1] }}</textarea>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <div class="back">
+        <a href="{{ url_for('view_all_announcements') }}">Back</a>
+    </div>
+</body>
+</html>

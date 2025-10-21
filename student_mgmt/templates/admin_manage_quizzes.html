@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Quizzes</title>
+    <meta charset="utf-8">
+    <style>
+        /* Unified approved palette:
+           Main blue: #0d6efd
+           Darker accent: #0056b3
+           Light bg: #eaf3ff
+           Card: #ffffff
+           Accent border: #d0e4ff
+           Text: #002b5c
+        */
+        :root{
+            --blue-main: #0d6efd;
+            --blue-dark: #0056b3;
+            --bg-light: #eaf3ff;
+            --card: #ffffff;
+            --accent: #d0e4ff;
+            --text: #002b5c;
+        }
+
+        html,body{height:100%; margin:0;}
+
+        body {
+            background: var(--bg-light);
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            padding: 30px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            margin: auto;
+            width: 90%;
+            max-width: 1200px;
+            box-shadow: 0 6px 18px rgba(13,110,253,0.08);
+            position: relative;
+        }
+
+        h2 {
+            margin-top: 10px;
+            color: var(--blue-dark);
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .question-block {
+            border: 1px solid var(--accent);
+            padding: 15px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: #f8fbff;
+            text-align: left;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 10px;
+            color: var(--text);
+        }
+
+        input, select, textarea {
+            width: 99%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            background-color: #ffffff;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .row-flex {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 10px;
+        }
+
+        .row-flex .form-group {
+            flex: 1;
+        }
+
+        button {
+            background: linear-gradient(90deg, var(--blue-main), var(--blue-dark));
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: background 0.18s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, var(--blue-dark), var(--blue-main));
+        }
+
+        hr {
+            margin-top: 30px;
+            margin-bottom: 30px;
+            border: 0;
+            border-top: 1px solid #dbeaff;
+        }
+
+        ul {
+            text-align: left;
+            background: var(--card);
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(13,110,253,0.04);
+            width: 90%;
+            margin: 18px auto;
+            list-style: none;
+            box-sizing: border-box;
+        }
+
+        li {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eef6ff;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        li:last-child{ border-bottom: none; }
+
+        .back-home {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .back-home a {
+            padding: 10px 15px;
+            background: linear-gradient(90deg, var(--blue-main), var(--blue-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.18s ease;
+            display: inline-block;
+        }
+
+        .back-home a:hover {
+            background: linear-gradient(90deg, var(--blue-dark), var(--blue-main));
+        }
+
+        /* responsive niceties */
+        @media (max-width:900px){
+            .row-flex{flex-direction:column;}
+            input, select, textarea{width:100%;}
+            .container{padding:18px;}
+            ul{width:100%;}
+        }
+    </style>
+
+    <script>
+        let quizCount = 1;
+        const maxQuestions = 100;
+
+        function addQuizQuestion() {
+            if (quizCount >= maxQuestions) {
+                alert("Maximum of 100 questions reached.");
+                return;
+            }
+
+            quizCount++;
+            const container = document.getElementById("quiz-question-container");
+
+            const block = document.createElement("div");
+            block.className = "question-block";
+            block.innerHTML = `
+                <h3 style="margin:0 0 8px 0;">Question ${quizCount}</h3>
+                <label for="question${quizCount}">Question Text:</label>
+                <textarea name="question${quizCount}" required></textarea>
+
+                <label for="type${quizCount}">Type:</label>
+                <select name="type${quizCount}" onchange="toggleQuizMCQFields(this, ${quizCount})" required>
+                    <option value="">-- Select Type --</option>
+                    <option value="mcq">Multiple Choice</option>
+                    <option value="short">Short Answer</option>
+                </select>
+
+                <div id="mcq-fields${quizCount}" style="display:none; margin-top:6px;">
+                    <label>Choice A:</label><input type="text" name="choice${quizCount}a">
+                    <label>Choice B:</label><input type="text" name="choice${quizCount}b">
+                    <label>Choice C:</label><input type="text" name="choice${quizCount}c">
+                    <label>Choice D:</label><input type="text" name="choice${quizCount}d">
+                    <label>Correct Answer (a/b/c/d):</label><input type="text" name="correct${quizCount}" maxlength="1">
+                </div>
+                <button type="button" onclick="deleteQuestionBlock(this)" style="background:transparent;border:1px solid var(--accent);color:var(--blue-dark);padding:8px 12px;border-radius:8px;margin-top:8px;">Delete Question</button>
+            `;
+            container.appendChild(block);
+        }
+
+        function toggleQuizMCQFields(select, i) {
+            const mcqFields = document.getElementById(`mcq-fields${i}`);
+            mcqFields.style.display = select.value === "mcq" ? "block" : "none";
+        }
+
+        function deleteQuestionBlock(button) {
+            const block = button.closest('.question-block');
+            if (block) block.remove();
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Create New Quiz</h2>
+    <form method="POST">
+        <div class="container">
+            <div class="row-flex">
+                <div class="form-group">
+                    <label>Quiz Title:</label>
+                    <input type="text" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Duration (minutes):</label>
+                    <input type="number" name="duration" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Term:</label>
+                    <select name="term" required>
+                        <option value="">-- Select Term --</option>
+                        <option value="Prelim">Prelim</option>
+                        <option value="Midterms">Midterms</option>
+                        <option value="Finals">Finals</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="quiz-question-container">
+                <div class="question-block">
+                    <h3 style="margin:0 0 8px 0;">Question 1</h3>
+                    <label>Question Text:</label>
+                    <textarea name="question1" required></textarea>
+
+                    <label>Type:</label>
+                    <select name="type1" onchange="toggleQuizMCQFields(this, 1)" required>
+                        <option value="">-- Select Type --</option>
+                        <option value="mcq">Multiple Choice</option>
+                        <option value="short">Short Answer</option>
+                    </select>
+
+                    <div id="mcq-fields1" style="display:none; margin-top:6px;">
+                        <label>Choice A:</label><input type="text" name="choice1a">
+                        <label>Choice B:</label><input type="text" name="choice1b">
+                        <label>Choice C:</label><input type="text" name="choice1c">
+                        <label>Choice D:</label><input type="text" name="choice1d">
+                        <label>Correct Answer (a/b/c/d):</label><input type="text" name="correct1" maxlength="1">
+                    </div>
+                    <button type="button" onclick="deleteQuestionBlock(this)" style="background:transparent;border:1px solid var(--accent);color:var(--blue-dark);padding:8px 12px;border-radius:8px;margin-top:8px;">Delete Question</button>
+                </div>
+            </div>
+
+            <button type="button" onclick="addQuizQuestion()">+ Add Question</button>
+            <button type="submit">Create Quiz</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <h2>Existing Quizzes</h2>
+    <ul>
+        {% for quiz in quizzes %}
+            <li><strong>{{ quiz[1] }}</strong> - {{ quiz[2] }} minutes</li>
+        {% endfor %}
+    </ul>
+
+    <div class="back-home">
+        <a href="{{ url_for('admin_home') }}">Back to Admin Home</a>
+    </div>
+</body>
+</html>

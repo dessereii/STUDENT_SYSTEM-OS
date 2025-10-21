@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Submissions</title>
+    <style>
+        body {
+            background-color: #f0f4fa;
+            color: #002b50;
+            font-family: 'Poppins', sans-serif;
+            padding-top: 40px;
+            text-align: center;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            margin: auto;
+            width: 80%;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 500px;
+            overflow-y: auto;
+        }
+
+        h2 {
+    margin-top: 10px;
+    color: #003366; /* Fallback solid color */
+    background: linear-gradient(to right, #003366, #4a90e2);
+    background-clip: text;
+    -webkit-background-clip: text; /* Optional */
+    -webkit-text-fill-color: transparent; /* Optional */
+}
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccd6eb;
+            text-align: left;
+        }
+
+        th {
+            background-color: #003366;
+            color: #ffffff;
+        }
+
+        td {
+            background-color: #f9fbff;
+        }
+
+        td[contenteditable="true"]:focus {
+            outline: 2px solid #4a90e2;
+            background-color: #e8f0fe;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 8px 16px;
+            background: linear-gradient(90deg, #003366, #4a90e2);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(90deg, #4a90e2, #003366);
+        }
+
+        .no-submissions {
+            font-style: italic;
+            color: #666;
+        }
+
+        .export-buttons {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .back-home {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .back-home a {
+            padding: 10px 15px;
+            background: linear-gradient(90deg, #003366, #4a90e2);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+
+        .back-home a:hover {
+            background: linear-gradient(90deg, #4a90e2, #003366);
+        }
+    </style>
+</head>
+<body>
+    <h2>Quiz Submissions</h2>
+    <div class="container">
+
+        {% if records %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Student Number</th>
+                        <th>Quiz</th>
+                        <th>Answers</th>
+                        <th>Total Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in records %}
+                    <tr>
+                        <td>{{ row[1] }}</td>  <!-- student name -->
+                        <td>{{ row[2] }}</td>  <!-- student number -->
+                        <td>{{ row[3] }}</td>  <!-- quiz title -->
+                        <td>{{ row[4] }}</td>  <!-- answers -->
+                        <td contenteditable="true">
+                            {{ row[5] if row[5] is not none else 'Ungraded' }}
+                            {% if row[5] is none %}
+                                <br>
+                                <a class="btn" href="{{ url_for('grade_quiz', response_id=row[0]) }}">Grade Now</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-submissions">No quiz submissions yet.</p>
+        {% endif %}
+
+        <div class="export-buttons">
+            <a class="btn" href="{{ url_for('admin_export_quiz_csv') }}">Export CSV</a>
+            <a class="btn" href="{{ url_for('admin_export_quiz_pdf') }}">Export PDF</a>
+        </div>
+    </div>
+
+    <div class="back-home">
+        <a href="{{ url_for('admin_home') }}">Back to Admin Home</a>
+    </div>
+</body>
+</html>
